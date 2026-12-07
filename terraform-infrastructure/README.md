@@ -2,12 +2,19 @@
 
 > This approach focuses on `setting up the required infrastructure via Terraform`. It allows for source control of not only the solution code, connections, and setups `but also the infrastructure itself`.
 
+> **Scope and safety:** This sample creates a hub-based Foundry project,
+> Azure OpenAI and Search resources, but does not deploy an embedding model,
+> create an index, or implement an embedding pipeline. The Azure AD user
+> lookup assumes the authenticated identity is a user. Review networking,
+> quota, region support, cost, and Terraform state protection before use.
+
 <img src="https://github.com/user-attachments/assets/7356d1da-3a0d-4896-abc7-4bad1936b262" alt="Azure infrastructure deployed by the Terraform templates" />
 
 ## Prerequisites
 
 - An `Azure subscription is required`. All other resources, including instructions for creating a Resource Group, are provided in this workshop.
-- `Contributor role assigned or any custom role that allows`: access to manage all resources, and the ability to deploy resources within subscription.
+- Permissions to manage resources and create the configured role assignments;
+  Contributor alone cannot create role assignments.
 - Please ensure that:
   - [Terraform is installed on your local machine](https://developer.hashicorp.com/terraform/tutorials/azure-get-started/install-cli#install-terraform).
   - [Install the Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) to work with both Terraform and Azure commands.
@@ -44,10 +51,11 @@ az ad user list --query "[].{Name:displayName, ObjectId:id, Email:userPrincipalN
 
 <img width="550" alt="image" src="https://github.com/user-attachments/assets/c3f57b8c-025b-4784-9de6-d943311d9b04" />
 
-Here is an example value for `admin_principal_id` which is Object ID you retrieved.
+Provide object IDs in the variables used by this configuration:
 
 ```hcl
-admin_principal_id = "12345678-1234-1234-1234-1234567890ab"
+developer_principal_id = "<developer-object-id>"
+openai_user_object_id  = "<openai-user-object-id>"
 ```
 
 ## Deploy with Terraform

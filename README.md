@@ -3,13 +3,13 @@
 <details markdown="1">
 <summary><b>References</b> (click to expand)</summary>
 
--  [voyage-3-large: the new state-of-the-art general-purpose embedding model](https://statics.teams.cdn.office.net/evergreen-assets/safelinks/2/atp-safelinks.html)
+-  [Voyage 3 Large announcement](https://blog.voyageai.com/2025/01/07/voyage-3-large/)
 -  [text-embedding-3-large](https://platform.openai.com/docs/models/text-embedding-3-large#:~:text=text-embedding-3-large%20is%20our%20most%20capable%20embedding,english%20and%20non-english%20tasks.)
 -  [Embedding Leaderboard](https://huggingface.co/spaces/mteb/leaderboard) - reports
 -  [The Legacy MTEB Leaderboard repository](https://github.com/embeddings-benchmark/leaderboard?tab=readme-ov-file) - explanation and relevant links 
 -  [Massive Text Embedding Benchmark](https://github.com/embeddings-benchmark/mteb) - open source how it was created
 -  [Model leaderboards in Azure AI Foundry portal (preview)](https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/model-benchmarks)
--  [Find the best model by comparing model performance across various criteria](https://ai.azure.com/explore/models/leaderboard?tid=cc34547a-d117-4060-9c6e-1c8d622c8d02)
+-  [Explore models in Microsoft Foundry](https://ai.azure.com/)
 -  [Chunk large documents for vector search solutions in Azure AI Search](https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents)
 
 </details>
@@ -29,24 +29,31 @@
 
 ## Recommendations for Alternative & Upcoming Embedding Models in Azure
 
-The following models are currently available across Azure OpenAI, Azure AI Foundry, and Azure Marketplace.
+The following are examples to evaluate, not a guarantee of current availability.
+Check the model catalog or Marketplace listing for your subscription, region,
+deployment type, terms, pricing, lifecycle and quota. Benchmark retrieval
+quality, latency and cost with your own data rather than assuming rankings.
 
 | **Model** | **Platform** | **Strengths** | **Limitations** | **Best Use Cases** |
 |-----------|--------------|---------------|------------------|---------------------|
-| `voyage-3` | Azure Marketplace | Balanced performance, tuned for enterprise domains, cost-efficient | No native integration with Azure AI Foundry, limited multilingual support | Internal search, domain-specific retrieval, enterprise RAG |
-| `voyage-3-lite` | Azure Marketplace | Lightweight, fast, low latency and compute cost | Slightly reduced semantic precision, less robust for long-form text | Mobile apps, real-time classification, edge deployments |
-| `voyage-finance-2` | Azure Marketplace | Specialized for financial language and jargon, tuned for structured documents | Poor generalization outside finance, narrow scope | Financial document analysis, compliance, financial RAG |
-| `voyage-law-2` | Azure Marketplace | Legal-specific, optimized for contracts and statutes | Limited cross-domain utility, narrow vocabulary | Legal search, contract parsing, regulatory compliance |
-| `voyage-multilingual-2` | Azure Marketplace | Multilingual support, tuned for global corpora | Slightly lower precision in English, not ideal for domain-specific tasks | Multilingual semantic search, global content indexing |
+| `voyage-3` | Marketplace offer to verify | General-purpose embeddings | Check offer and integration availability | Retrieval evaluation |
+| `voyage-3-lite` | Marketplace offer to verify | Smaller general-purpose model | Evaluate quality and latency | Retrieval evaluation |
+| `voyage-finance-2` | Marketplace offer to verify | Finance-oriented embeddings | Evaluate against alternatives | Financial retrieval |
+| `voyage-law-2` | Marketplace offer to verify | Legal-oriented embeddings | Evaluate against alternatives | Legal retrieval |
+| `voyage-multilingual-2` | Marketplace offer to verify | Multilingual embeddings | Evaluate target languages | Multilingual retrieval |
 | `text-embedding-ada-002` | Azure OpenAI / AI Foundry | Legacy model, fast and inexpensive, widely supported | Lower semantic quality, outdated compared to newer models | Lightweight search, prototyping, low-cost RAG |
 | `text-embedding-3-small` | Azure OpenAI / AI Foundry | Fast, cost-effective, configurable, good for short texts | Lower accuracy on nuanced or complex queries | Chat summarization, real-time applications, indexing |
 | `text-embedding-3-large` | Azure OpenAI / AI Foundry | High semantic fidelity, multilingual, robust across domains | Higher latency and cost, batch quirks | Semantic search, multilingual corpora, recommendation systems |
 | `embed-v-4-0` | Azure AI Foundry | High-performance, optimized for retrieval and RAG, scalable | Newer model with limited public benchmarks | Advanced RAG pipelines, enterprise search, hybrid retrieval |
-| `Cohere-embed-v3-multilingual` | Azure AI Foundry | Strong multilingual alignment, semantic robustness | Slightly slower, less tuned for English-only tasks | Multilingual indexing, global search, translation-aware retrieval |
-| `Cohere-embed-v3-english` | Azure AI Foundry | High precision for English, optimized for semantic tasks | Not suitable for multilingual content | English-centric semantic search, document clustering |
+| `Cohere-embed-v3-multilingual` | Azure AI Foundry | Historical multilingual embedding example | Deprecated; see lifecycle note below | Existing workloads planning migration |
+| `Cohere-embed-v3-english` | Azure AI Foundry | Historical English embedding example | Deprecated; see lifecycle note below | Existing workloads planning migration |
 
 > **Note:**
-> **Upcoming model to watch:** Voyage 3 Large is designed as a general-purpose embedding model with flexible dimensions and quantization. Review the [Voyage 3 Large announcement](https://blog.voyageai.com/2025/01/07/voyage-3-large/) for current details.
+> Cohere Embed v3 English and multilingual were deprecated November 15, 2026,
+> and retire February 15, 2027. Do not select them for new workloads. Consult
+> Microsoft's [integrated vectorization guidance](https://learn.microsoft.com/en-us/azure/search/vector-search-integrated-vectorization-ai-studio)
+> for migration and current native integration limitations. Voyage 3 Large was
+> announced in January 2025; check current offer availability before using it.
 
 ### Azure OpenAI
 
@@ -67,8 +74,7 @@ The following models are currently available across Azure OpenAI, Azure AI Found
 ### Azure AI Foundry
 
 > - `embed-v-4-0`
-> - `Cohere-embed-v3-multilingual`
-> - `Cohere-embed-v3-english`
+> - `Cohere-embed-v3-multilingual` and `Cohere-embed-v3-english` (deprecated; existing workloads only)
 > - `text-embedding-ada-002`
 > - `text-embedding-3-large`
 > - `text-embedding-3-small`
@@ -94,7 +100,10 @@ The following models are currently available across Azure OpenAI, Azure AI Found
 
 ## How Azure AI Search Can Help Optimize Embedding Performance
 
-> Azure AI Search doesn’t generate embeddings from third-party models, but it **amplifies their value** through advanced indexing, retrieval, and hybrid search capabilities.
+> Azure AI Search can use external vectors or orchestrate supported embedding
+> models through integrated vectorization, including supported Foundry models
+> and custom skills/vectorizers. Support varies by model and integration; see
+> [integrated vectorization](https://learn.microsoft.com/en-us/azure/search/vector-search-integrated-vectorization).
 
 > **Tip:**
 > Use Azure AI Foundry to experiment with multiple embedding models and benchmark their performance before committing to production.
@@ -104,7 +113,8 @@ The following models are currently available across Azure OpenAI, Azure AI Found
 
 > Azure AI Search supports robust vector search features that allow you to fully leverage embeddings generated externally (e.g., from OpenAI, Voyage, Cohere):
 
-- Accepts **custom embeddings** from any model, making it agnostic and flexible across providers.
+- Accepts compatible **custom embeddings** from external models; check vector
+  dimensions, field type and model-specific similarity requirements.
 - Supports **semantic similarity search** using metrics like cosine similarity and dot product, enabling nuanced matching beyond keyword overlap.
 - Handles **large-scale indexing** and **low-latency retrieval**, ideal for enterprise-grade applications with millions of documents.
 - Integrates with **hybrid search pipelines**, combining vector and keyword search to improve both precision and recall.
@@ -124,10 +134,10 @@ The following models are currently available across Azure OpenAI, Azure AI Found
 
 1. **Choose embedding size wisely**: Smaller embeddings (e.g., 512–1024) reduce latency and storage costs, ideal for mobile or real-time apps.
 2. **Batch embedding generation**: Pre-process documents in bulk to reduce API calls and improve throughput.
-3. **Use domain-specific models**: Models like `voyage-finance-2` or `voyage-law-2` yield better semantic relevance in specialized contexts.
+3. **Evaluate domain-specific models**: Compare them against general-purpose models using representative relevance judgments.
 4. **Monitor vector DB costs**: Larger embeddings increase storage and query costs, balance precision with efficiency.
 5. **Leverage hybrid search**: Combine keyword and vector search to handle both exact and fuzzy matches, especially in noisy datasets.
-6. **Normalize and deduplicate embeddings**: Ensure consistent vector quality and avoid redundant indexing.
+6. **Follow model-specific preprocessing**: Deduplicate content where appropriate and normalize vectors only when compatible with the model and chosen similarity metric.
 
 </details>
 
@@ -145,7 +155,8 @@ The following models are currently available across Azure OpenAI, Azure AI Found
 
 1. Use `text-embedding-3-large` to embed support tickets.
 2. Store vectors in Azure AI Search.
-3. Query with user questions to retrieve semantically similar tickets.
+3. Embed user questions with the same model and dimensions, or configure a
+   compatible query-time vectorizer, to retrieve similar tickets.
 4. Combine with keyword filters for precision.
 
 </details>

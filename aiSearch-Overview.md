@@ -343,22 +343,16 @@ Here's how it works:
 | **Start Time**      | You can specify a start time for the scheduler in UTC. If omitted, the current time is used. This allows you to control when the first execution occurs.                                                                 |
 | **Use Cases**       | Schedulers are beneficial in scenarios where: <ul><li>Source data is frequently updated, and you want the indexer to process these changes automatically.</li><li>The dataset is very large, requiring a recurring schedule to index all content gradually.</li><li>Multiple sources are used to populate an index, and you need to stagger the indexing jobs to avoid conflicts.</li></ul> |
 | **Configuration**   | You can configure schedules through the Azure portal, REST APIs, or Azure SDKs. In the portal, you can set the schedule by navigating to the indexer's settings and choosing the desired interval and start time. |
-| **Behavior**        | Once an indexer is scheduled, it will continue to run at the specified intervals until the schedule is cleared or the indexer is disabled. If an indexer is still running when the next scheduled execution time arrives, the pending execution is postponed until the current job finishes. |
+| **Behavior**        | An indexer cannot run concurrent copies of itself. Scheduling can be delayed by resource availability or failure backoff; eligible work stopped by an execution-time quota can be queued for continuation independently of the polling schedule. See [scheduling behavior](https://learn.microsoft.com/en-us/azure/search/search-howto-schedule-indexers). |
 
 ## Cost Examples
 
-> General idea of the costs associated with different tiers and features in Azure AI Search. For a more precise estimate, you can use the [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/details/search/) to input your expected usage and get a detailed cost breakdown.
-
-| **Tier**                  | **Cost**                  | **Features**                                                                                          | **Use Case**                                                                                         |
-|---------------------------|---------------------------|-------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
-| **Free Tier**             | \$0/month                 | Limited to 3 indexes, 50 MB storage, basic search capabilities                                        | Ideal for small projects or testing purposes                                                         |
-| **Basic Tier**            | \$73.73/month per SU      | Up to 15 indexes, 15 GB storage, moderate search capabilities                                         | Suitable for small to medium-sized applications with moderate search requirements                    |
-| **Standard S1 Tier**      | \$245.28/month per SU     | Up to 50 indexes, 160 GB storage, enhanced search capabilities                                        | Ideal for medium to large applications needing robust search functionality                           |
-| **Standard S2 Tier**      | \$981.12/month per SU     | Up to 200 indexes, 512 GB storage, high-performance search capabilities                               | Suitable for large applications with high search demands and large datasets                          |
-| **Standard S3 Tier**      | \$1,962.24/month per SU   | Up to 200 indexes (or 1,000 in high-density mode), 1 TB storage, premium search capabilities          | Best for enterprise-level applications with extensive search needs and very large datasets           |
-| **Storage Optimized L1**  | \$2,802.47/month per SU   | Up to 10 indexes, 2 TB storage, optimized for large-scale storage and search                          | Ideal for applications requiring extensive storage and optimized search performance                  |
-| **Storage Optimized L2**  | \$5,604.21/month per SU   | Up to 10 indexes, 4 TB storage, maximum storage optimization                                          | Suitable for applications with massive storage needs and high search performance requirements        |
-| **Additional Costs**      |                    | <ul><li>**Custom Entity Lookup**: \$1 per 1,000 text records for the first million records, with decreasing rates for higher volumes</li><li>**Image Extraction**: \$1 per 1,000 images for the first million images, with decreasing rates for higher volumes</li><li>**Semantic Ranker**: First 1,000 requests per month are free, then \$1 per 1,000 additional requests</li></ul> | Applicable for specific advanced features and additional processing needs                            |
+Pricing and limits vary with tier, region, service creation date, capacity and
+usage. Estimate search units and any semantic ranking, enrichment, storage and
+embedding-model charges using the [pricing page](https://azure.microsoft.com/en-us/pricing/details/search/)
+and [Azure pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/).
+Check current [service limits](https://learn.microsoft.com/en-us/azure/search/search-limits-quotas-capacity)
+for the selected tier and service.
 
 ## Zero Trust
 
